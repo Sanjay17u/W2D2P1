@@ -1,45 +1,48 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react'
+import { TextInput, View, StyleSheet, Button } from 'react-native'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+
+  const [text, setText] = useState('')
+  const textLength = text.length > 0
+
+  const inputHandler = (e: any) => {
+    setText(e)
+    console.log(e)
+  }
+
+  const clearHandler = () => {
+    setText('')
+  }
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <>
+      <View style={styles.container}>
+        <TextInput onChangeText={inputHandler} value={text} style={styles.mainInput} />
+        <Button onPress={clearHandler} disabled={textLength ? false: true} title='Clear' />
+      </View>
+    </>
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+export default App
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: 'black',
+    justifyContent: 'center',
+    alignItems: 'center'
   },
-});
 
-export default App;
+  mainInput: {
+    color: 'white',
+    width: '80%',
+    borderWidth: 1,
+    borderColor: 'gray',
+    marginBottom: 20
+  }
+})
